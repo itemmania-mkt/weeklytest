@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아이템매니아 마케팅 코어 인덱스 | 2026년 9주차</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+/* ════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════ */
+:root {
+  --bg:           #FAFBFC;
+  --surface:      #FFFFFF;
+  --surface-2:    #F4F6F9;
+  --border:       #E2E8F0;
+  --border-light: #EEF2F7;
+
+  --navy:   #0C1B2A;
+  --blue:   #0056B3;
+  --blue-2: #1A6FC4;
+  --blue-bg:#E8F1FB;
+  --red:    #E63946;
+  --red-bg: #FDECEA;
+
+  --text-1: #0C1B2A;
+  --text-2: #3D5166;
+  --text-3: #6B7C93;
+  --text-4: #9AABBF;
+
+  --shadow-xs: 0 1px 2px rgba(12,27,42,.04);
+  --shadow-sm: 0 2px 8px rgba(12,27,42,.06);
+  --shadow-md: 0 6px 20px rgba(12,27,42,.09);
+  --shadow-lg: 0 12px 32px rgba(12,27,42,.11);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* spacing scale */
+  --sp-xs:  8px;
+  --sp-sm: 16px;
+  --sp-md: 24px;
+  --sp-lg: 36px;
+  --sp-xl: 52px;
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ════════════════════════════════════════
+   HEADER
+════════════════════════════════════════ */
+.site-header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--blue);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: var(--shadow-sm);
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-sm) var(--sp-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+}
+.header-brand {}
+.header-brand h1 {
+  font-size: clamp(15px, 2.2vw, 20px);
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: -.3px;
+}
+.header-brand .meta {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 2px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.meta-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--blue-bg);
+  color: var(--blue-2);
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-size: 11px; font-weight: 600;
+}
+.header-actions { display: flex; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px; border: none;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  transition: all .18s ease;
+  white-space: nowrap;
+}
+.btn-primary   { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #004494; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-ghost     { background: transparent; color: var(--text-2); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--surface-2); }
+
+/* ════════════════════════════════════════
+   PAGE LAYOUT — mobile-first
+════════════════════════════════════════ */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-lg) var(--sp-md) var(--sp-xl);
+  display: flex;
+  flex-direction: column;   /* top → bottom on all screens */
+  gap: var(--sp-lg);
+}
+
+/* ════════════════════════════════════════
+   SECTION HEADER
+════════════════════════════════════════ */
+.sec-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: var(--sp-sm);
+}
+.sec-bar {
+  width: 4px; height: 20px;
+  background: var(--blue);
+  border-radius: 2px; flex-shrink: 0;
+}
+.sec-title {
+  font-size: 12px; font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.sec-badge {
+  font-size: 11px; font-weight: 700;
+  background: var(--blue-bg); color: var(--blue);
+  border-radius: 20px; padding: 2px 8px;
+}
+
+/* ════════════════════════════════════════
+   CARD BASE
+════════════════════════════════════════ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow .2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-body { padding: var(--sp-md); }
+.card-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: var(--sp-sm);
+  display: flex; align-items: center; gap: 7px;
+}
+.card-title .icon {
+  width: 28px; height: 28px;
+  background: var(--blue-bg);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════
+   KPI GRID
+════════════════════════════════════════ */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* mobile: 2 col */
+  gap: 12px;
+}
+@media (min-width: 480px)  { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px)  { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 1200px) { .kpi-grid { grid-template-columns: repeat(6, 1fr); } }
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--sp-sm) var(--sp-sm) 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex; flex-direction: column;
+  gap: 6px;
+  transition: box-shadow .2s, transform .2s;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--blue);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.kpi-card.up::before   { background: var(--red); }
+.kpi-card.down::before { background: var(--blue); }
+.kpi-card.neutral::before { background: var(--text-4); }
+
+.kpi-label {
+  font-size: 10.5px; font-weight: 700;
+  color: var(--text-3); letter-spacing: .4px;
+  text-transform: uppercase;
+}
+.kpi-value {
+  font-size: clamp(18px, 2.8vw, 24px);
+  font-weight: 900;
+  color: var(--text-1);
+  letter-spacing: -1px;
+  line-height: 1;
+  word-break: break-all;
+}
+.kpi-unit {
+  font-size: 11px; font-weight: 500;
+  color: var(--text-3);
+}
+.wow-pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 800;
+  padding: 3px 8px; border-radius: 20px;
+  width: fit-content; margin-top: 2px;
+}
+.wow-pill.up   { background: var(--red-bg);  color: var(--red); }
+.wow-pill.down { background: var(--blue-bg); color: var(--blue); }
+.wow-pill.flat { background: var(--surface-2); color: var(--text-3); }
+
+/* ════════════════════════════════════════
+   GA4 GRID
+════════════════════════════════════════ */
+.ga4-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (min-width: 480px) { .ga4-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px) { .ga4-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.ga4-card {
+  background: linear-gradient(135deg, #F0F6FF 0%, #FAFBFC 100%);
+  border: 1px solid #D1E4F7;
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  display: flex; flex-direction: column;
+  align-items: flex-start; gap: 5px;
+}
+.ga4-label {
+  font-size: 10.5px; font-weight: 700;
+  color: var(--blue-2); letter-spacing: .3px;
+}
+.ga4-value {
+  font-size: clamp(15px, 2.4vw, 20px);
+  font-weight: 900; color: var(--navy);
+  letter-spacing: -.5px; line-height: 1;
+}
+.ga4-wow {
+  font-size: 11px; font-weight: 700;
+}
+
+/* ════════════════════════════════════════
+   TWO-COL CHART GRID
+════════════════════════════════════════ */
+.chart-2col {
+  display: grid;
+  grid-template-columns: 1fr;          /* mobile: single col */
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .chart-2col { grid-template-columns: 1fr 1fr; }
+}
+
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap.h200 { height: 200px; }
+.chart-wrap.h240 { height: 240px; }
+.chart-wrap.h260 { height: 260px; }
+.chart-wrap.h280 { height: 280px; }
+.chart-wrap.h300 { height: 300px; }
+
+/* ════════════════════════════════════════
+   FUNNEL
+════════════════════════════════════════ */
+.funnel { display: flex; flex-direction: column; gap: 12px; }
+.funnel-row { display: flex; align-items: center; gap: 12px; }
+.funnel-label { min-width: 90px; font-size: 12px; font-weight: 700; color: var(--text-2); flex-shrink: 0; }
+.funnel-track { flex: 1; height: 36px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.funnel-bar {
+  height: 100%;
+  display: flex; align-items: center;
+  padding-left: 14px;
+  font-size: 12px; font-weight: 800;
+  color: #fff; border-radius: 6px;
+  transition: width .8s cubic-bezier(.4,0,.2,1);
+}
+.funnel-pct {
+  min-width: 52px; text-align: right;
+  font-size: 12px; font-weight: 800; color: var(--text-2);
+  flex-shrink: 0;
+}
+.funnel-num {
+  min-width: 90px; text-align: right;
+  font-size: 11px; color: var(--text-3);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════
+   TASK CARDS
+════════════════════════════════════════ */
+.task-2col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 768px) { .task-2col { grid-template-columns: 1fr 1fr; } }
+
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-md);
+  box-shadow: var(--shadow-xs);
+}
+.task-label {
+  font-size: 12px; font-weight: 800;
+  padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 2px solid;
+  display: flex; align-items: center; gap: 7px;
+}
+.task-label.prev { color: var(--text-3); border-color: var(--border); }
+.task-label.next { color: var(--blue);   border-color: var(--blue); }
+.task-item {
+  font-size: 12.5px; color: var(--text-2);
+  padding: 7px 0; border-bottom: 1px solid var(--border-light);
+  display: flex; gap: 8px; align-items: flex-start;
+  line-height: 1.55;
+}
+.task-item:last-child { border-bottom: none; padding-bottom: 0; }
+.task-item::before { content: '·'; color: var(--blue); font-size: 18px; flex-shrink: 0; margin-top: -2px; }
+.task-item strong { color: var(--navy); font-weight: 700; }
+
+/* ════════════════════════════════════════
+   STAT TABLE (검색 top3)
+════════════════════════════════════════ */
+.stat-table { width: 100%; border-collapse: collapse; }
+.stat-table th {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-3);
+  padding: 8px 12px; border-bottom: 2px solid var(--border);
+  text-align: left;
+}
+.stat-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border-light);
+  font-size: 13px; vertical-align: middle;
+}
+.stat-table tr:last-child td { border-bottom: none; }
+.stat-rank {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: #fff;
+}
+.rank-1 { background: #F4AF01; }
+.rank-2 { background: #A0ADB8; }
+.rank-3 { background: #CF7944; }
+.progress-bar-outer { background: var(--surface-2); border-radius: 4px; height: 6px; margin-top: 4px; }
+.progress-bar-inner { height: 6px; border-radius: 4px; background: var(--blue); }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 0;
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: var(--sp-md) var(--sp-md);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px;
+  font-size: 11px; color: var(--text-4);
+}
+
+/* ════════════════════════════════════════
+   FAB
+════════════════════════════════════════ */
+.fab-group {
+  position: fixed; bottom: 28px; right: 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  z-index: 300;
+}
+.fab {
+  width: 50px; height: 50px; border-radius: 50%; border: none;
+  cursor: pointer; font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-lg);
+  transition: transform .18s, box-shadow .18s;
+}
+.fab:hover { transform: scale(1.1); box-shadow: 0 16px 40px rgba(12,27,42,.18); }
+.fab-dl    { background: var(--blue); color: #fff; }
+.fab-print { background: var(--surface); color: var(--text-2); border: 1.5px solid var(--border); }
+
+/* TOAST */
+#toast {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--navy); color: #fff;
+  padding: 11px 22px; border-radius: 8px;
+  font-size: 13px; font-weight: 700;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  z-index: 400;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ════════════════════════════════════════
+   PRINT
+════════════════════════════════════════ */
+@media print {
+  .site-header { position: relative; }
+  .fab-group, #toast { display: none !important; }
+  .kpi-card:hover, .card:hover { transform: none; box-shadow: var(--shadow-xs); }
+  .chart-wrap.h280 { height: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <h1>아이템매니아 마케팅 코어 인덱스</h1>
+      <div class="meta">
+        <span class="meta-tag">📅 2026년 9주차</span>
+        <span class="meta-tag">🗓 2026.02.23 ~ 2026.03.01</span>
+        <span class="meta-tag">📂 위클리만드는중입니다3.xlsx</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="downloadHTML()">⬇ HTML 저장</button>
+      <button class="btn btn-ghost"   onclick="window.print()">🖨 인쇄/PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- ════ PAGE ════ -->
+<main class="page">
+
+  <!-- ① 코어 KPI ─────────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">코어 KPI</span>
+      <span class="sec-badge">9주차 핵심 지표 · WoW 비교</span>
+    </div>
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card up">
+        <div class="kpi-label">거래건수</div>
+        <div class="kpi-value">167,954</div>
+        <div class="kpi-unit">건</div>
+        <div class="wow-pill up">▲ +3.33%</div>
+      </div>
+
+      <div class="kpi-card down">
+        <div class="kpi-label">거래금액</div>
+        <div class="kpi-value">315.1억</div>
+        <div class="kpi-unit">원</div>
+        <div class="wow-pill down">▼ −3.70%</div>
+      </div>
+
+      <div class="kpi-card down">
+        <div class="kpi-label">평단가</div>
+        <div class="kpi-value">363,620</div>
+        <div class="kpi-unit">원</div>
+        <div class="wow-pill down">▼ −4.90%</div>
+      </div>
+
+      <div class="kpi-card up">
+        <div class="kpi-label">로그인수</div>
+        <div class="kpi-value">191,330</div>
+        <div class="kpi-unit">건</div>
+        <div class="wow-pill up">▲ +3.03%</div>
+      </div>
+
+      <div class="kpi-card down">
+        <div class="kpi-label">신규 가입자</div>
+        <div class="kpi-value">3,483</div>
+        <div class="kpi-unit">명</div>
+        <div class="wow-pill down">▼ −8.05%</div>
+      </div>
+
+      <div class="kpi-card up">
+        <div class="kpi-label">거래자</div>
+        <div class="kpi-value">86,661</div>
+        <div class="kpi-unit">명</div>
+        <div class="wow-pill up">▲ +1.26%</div>
+      </div>
+
+      <div class="kpi-card up">
+        <div class="kpi-label">판매자</div>
+        <div class="kpi-value">47,296</div>
+        <div class="kpi-unit">명</div>
+        <div class="wow-pill up">▲ +3.33%</div>
+      </div>
+
+      <div class="kpi-card down">
+        <div class="kpi-label">구매자</div>
+        <div class="kpi-value">48,388</div>
+        <div class="kpi-unit">명</div>
+        <div class="wow-pill down">▼ −0.61%</div>
+      </div>
+
+      <div class="kpi-card up">
+        <div class="kpi-label">CTR</div>
+        <div class="kpi-value">0.390%</div>
+        <div class="kpi-unit"></div>
+        <div class="wow-pill up">▲ +4.81%</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ② 거래 트렌드 ─────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">거래 트렌드</span>
+      <span class="sec-badge">최근 12주 종류별 거래금액</span>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title">
+          <span class="icon">📈</span>
+          주간 거래금액 추이 — 게임머니 / 아이템 / 계정 / 기타 (단위: 억원)
+        </div>
+        <div class="chart-wrap h300">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ GA4 ───────────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">GA4 리포트</span>
+      <span class="sec-badge">9주차 vs 8주차 WoW</span>
+    </div>
+    <div class="ga4-grid">
+      <div class="ga4-card">
+        <div class="ga4-label">총 사용자</div>
+        <div class="ga4-value">847,340</div>
+        <div class="ga4-wow wow-pill up" style="padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);">▲ +19.25%</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">활성 사용자</div>
+        <div class="ga4-value">819,472</div>
+        <div class="ga4-wow wow-pill up" style="padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);">▲ +19.62%</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">세션수</div>
+        <div class="ga4-value">2,865,601</div>
+        <div class="ga4-wow wow-pill up" style="padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);">▲ +35.28%</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">조회수</div>
+        <div class="ga4-value">39,506,941</div>
+        <div class="ga4-wow wow-pill up" style="padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);">▲ +29.42%</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">스크롤 진행율</div>
+        <div class="ga4-value">57.65%</div>
+        <div class="ga4-wow wow-pill flat" style="padding:2px 8px;border-radius:20px;background:var(--surface-2);color:var(--text-3);">— 집계중</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">게임 검색수</div>
+        <div class="ga4-value">11,409,732</div>
+        <div class="ga4-wow wow-pill flat" style="padding:2px 8px;border-radius:20px;background:var(--surface-2);color:var(--text-3);">前주 8,843,011</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">판매 등록수</div>
+        <div class="ga4-value">241,441</div>
+        <div class="ga4-wow wow-pill up" style="padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);">▲ +30.64%</div>
+      </div>
+      <div class="ga4-card">
+        <div class="ga4-label">구매 등록수</div>
+        <div class="ga4-value">19,175</div>
+        <div class="ga4-wow wow-pill up" style="padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);">▲ +22.13%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 연령 + 검색 Top3 ──────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">연령 분포 &amp; 검색 Top 3</span>
+    </div>
+    <div class="chart-2col">
+      <!-- 연령 도넛 -->
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title"><span class="icon">👥</span>연령대별 활성 사용자 분포</div>
+          <div class="chart-wrap h240">
+            <canvas id="ageChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <!-- 검색 Top3 테이블+바 -->
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title"><span class="icon">🔍</span>검색어 Top 3</div>
+          <table class="stat-table">
+            <thead>
+              <tr><th>순위</th><th>검색어</th><th>검색수</th><th>비중</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stat-rank rank-1">1</span></td>
+                <td style="font-weight:700;">리니지클래식</td>
+                <td>5,392,013</td>
+                <td>
+                  47.3%
+                  <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:100%;background:#F4AF01;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stat-rank rank-2">2</span></td>
+                <td style="font-weight:700;">디아블로2:레저렉션</td>
+                <td>1,577,355</td>
+                <td>
+                  13.8%
+                  <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:29.2%;background:#A0ADB8;"></div></div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="stat-rank rank-3">3</span></td>
+                <td style="font-weight:700;">아이온2</td>
+                <td>152,874</td>
+                <td>
+                  1.3%
+                  <div class="progress-bar-outer"><div class="progress-bar-inner" style="width:2.8%;background:#CF7944;"></div></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:var(--sp-sm);">
+            <div class="chart-wrap h200">
+              <canvas id="searchChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 퍼널 ─────────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">구매 전환 퍼널</span>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title"><span class="icon">🔽</span>조회 → 결제 → 구매 전환율</div>
+        <div class="funnel">
+          <div class="funnel-row">
+            <div class="funnel-label">조회된 상품</div>
+            <div class="funnel-track">
+              <div class="funnel-bar" style="width:100%;background:var(--blue);">1,670,072건</div>
+            </div>
+            <div class="funnel-pct">100%</div>
+            <div class="funnel-num"></div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-label">결제된 상품</div>
+            <div class="funnel-track">
+              <div class="funnel-bar" style="width:9.57%;background:#4A90D9;min-width:110px;">159,806건</div>
+            </div>
+            <div class="funnel-pct">9.57%</div>
+            <div class="funnel-num" style="color:var(--blue);font-weight:700;">DROP 90.43%</div>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-label">구매된 상품</div>
+            <div class="funnel-track">
+              <div class="funnel-bar" style="width:8.78%;background:var(--red);min-width:100px;">146,654건</div>
+            </div>
+            <div class="funnel-pct">8.78%</div>
+            <div class="funnel-num" style="color:var(--red);font-weight:700;">DROP 91.22%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 구매전환 Top3 + 유입채널 ─────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">구매 전환 &amp; 유입 채널</span>
+    </div>
+    <div class="chart-2col">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title"><span class="icon">🎮</span>구매 전환 Top 3 (결제수 vs 구매수)</div>
+          <div class="chart-wrap h260">
+            <canvas id="convChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title"><span class="icon">📡</span>유입 채널별 세션수 &amp; 구매수</div>
+          <div class="chart-wrap h260">
+            <canvas id="channelChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ 게임 등록 ─────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">게임 등록 현황</span>
+    </div>
+    <div class="chart-2col">
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title"><span class="icon">🏆</span>게임 등록 Top 3 (등록수)</div>
+          <div class="chart-wrap h260">
+            <canvas id="gameRegChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-title"><span class="icon">💰</span>종류별 등록금액 (단위: 억원)</div>
+          <div class="chart-wrap h260">
+            <canvas id="regTypeChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ GSC CTR ────────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">GSC 클릭 &amp; CTR 추이</span>
+      <span class="sec-badge">최근 12주</span>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title"><span class="icon">📊</span>주간 클릭수(막대) &amp; CTR(꺾은선) 복합 차트</div>
+        <div class="chart-wrap h280">
+          <canvas id="gscChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ 업무 현황 ──────────────────────────── -->
+  <section>
+    <div class="sec-header">
+      <div class="sec-bar"></div>
+      <span class="sec-title">업무 현황</span>
+    </div>
+    <div class="task-2col">
+      <div class="task-card">
+        <div class="task-label prev">✅ 전주 진행 업무</div>
+        <div class="task-item">거래 활성화를 위한 자동 앱푸시 오픈</div>
+        <div class="task-item">커뮤니티 이벤트 활성화 : 유튜버 이벤트</div>
+        <div class="task-item">유튜버 1인 광고 오픈</div>
+        <div class="task-item">리퍼럴 광고 기획 : 유튜버 11인</div>
+        <div class="task-item">CRM : DM 및 PUSH</div>
+        <div class="task-item">GA4 : 대시보드 검수, 구축완료 및 구글 서치콘솔 연동</div>
+        <div class="task-item">SNS 기획 및 업로드 : 유튜브, 인스타그램, X, 스레드, 페이스북</div>
+        <div class="task-item">사이트 영상 제작 : 사이트 이용, 안전거래, 물품리스트 영상 기획 및 제작</div>
+      </div>
+      <div class="task-card">
+        <div class="task-label next">📌 금주 예정 업무</div>
+        <div class="task-item"><strong>마케팅 &amp; 트래픽</strong> — 인텐트 타겟팅 (시세앱·이벤트 배너 동적 노출) / 유튜버 캠페인 전환 트래킹 구조 확립 / 안정적 트래픽 파이프라인 구축 &amp; AI 2차 제작 / SEO(GSC 유효성 검사) &amp; 채널별 타겟 콘텐츠 제작</div>
+        <div class="task-item"><strong>CRM &amp; 리텐션</strong> — 데이터 기반 자동 앱푸시 (거래밀도·전환율 BUR 개선) / 휴면 유저 활성화 타겟 LMS(PoE 업데이트) / 세그먼트별 푸시·DM 발송</div>
+        <div class="task-item"><strong>플랫폼 &amp; UX</strong> — 모바일 사이트 메인 개편 (PC와 컨셉 일치화) / 셀러 편의성 강화 (물품 일괄 수정·등록권 구매) / 로그인 온오프 기능 도입, 채팅 서비스 개선</div>
+        <div class="task-item"><strong>데이터 &amp; 인프라</strong> — GA4 대시보드 구축 완료 &amp; BigQuery 데이터 연동 완료</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>아이템매니아 마케팅팀 &nbsp;|&nbsp; 보고 기간: 2026.02.23 ~ 2026.03.01</span>
+    <span>데이터 출처: 위클리만드는중입니다3.xlsx</span>
+  </div>
+</footer>
+
+<!-- FAB -->
+<div class="fab-group">
+  <button class="fab fab-dl"    onclick="downloadHTML()" title="HTML 저장">⬇</button>
+  <button class="fab fab-print" onclick="window.print()" title="인쇄/PDF">🖨</button>
+</div>
+<div id="toast">✅ HTML 파일이 저장되었습니다!</div>
+
+<!-- ════ CHARTS ════ -->
+<script>
+Chart.defaults.font.family = "'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#6B7C93';
+
+const BLUE='#0056B3', BLUE2='#4A90D9', RED='#E63946', NAVY='#0C1B2A',
+      ORANGE='#F59E0B', GREEN='#10B981', PURPLE='#8B5CF6', GRAY='#9AABBF';
+
+const WEEKS = ['25-50주','25-51주','25-52주','26-1주','26-2주','26-3주','26-4주','26-5주','26-6주','26-7주','26-8주','26-9주'];
+
+/* ① 거래 트렌드 */
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: WEEKS,
+    datasets: [
+      { label:'게임머니', data:[111.7,112.9,116.0,134.3,117.2,107.2,117.3,111.9,104.0,180.5,238.8,217.3], borderColor:BLUE, backgroundColor:'rgba(0,86,179,.07)', borderWidth:2.5, tension:.4, pointRadius:3.5, pointHoverRadius:6, fill:true },
+      { label:'아이템',   data:[17.8,17.4,16.7,19.6,22.4,20.6,22.2,23.0,22.9,39.5,70.2,81.2],             borderColor:RED,  backgroundColor:'rgba(230,57,70,.07)',  borderWidth:2.5, tension:.4, pointRadius:3.5, pointHoverRadius:6, fill:true },
+      { label:'계정',     data:[6.17,6.04,5.37,6.25,5.93,5.52,5.76,5.50,6.97,7.16,7.76,7.83],             borderColor:NAVY, backgroundColor:'rgba(12,27,42,.04)',  borderWidth:2, tension:.4, pointRadius:3, pointHoverRadius:5 },
+      { label:'기타',     data:[3.28,2.78,2.98,4.88,4.96,3.54,5.04,4.95,4.78,4.61,10.5,8.79],             borderColor:ORANGE,backgroundColor:'rgba(245,158,11,.05)', borderWidth:2, tension:.4, pointRadius:3, pointHoverRadius:5 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    interaction:{ mode:'index', intersect:false },
+    plugins:{ legend:{ position:'top', labels:{ padding:16, boxWidth:12 } } },
+    scales:{
+      y:{ grid:{ color:'#EEF2F7' }, title:{ display:true, text:'억원', font:{size:11} } },
+      x:{ grid:{ display:false } }
+    }
+  }
+});
+
+/* ② 연령 */
+new Chart(document.getElementById('ageChart'), {
+  type:'doughnut',
+  data:{
+    labels:['18-24세','25-34세','35-44세','45-54세','55-64세','65세+'],
+    datasets:[{
+      data:[51055,80510,39953,25943,13895,2069],
+      backgroundColor:[BLUE,RED,NAVY,BLUE2,ORANGE,GRAY],
+      borderWidth:3, borderColor:'#FFFFFF'
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    cutout:'62%',
+    plugins:{
+      legend:{ position:'right', labels:{ padding:10, boxWidth:12, font:{size:11} } },
+      tooltip:{ callbacks:{ label:ctx=>{
+        const t=ctx.dataset.data.reduce((a,b)=>a+b,0);
+        return ` ${ctx.label}: ${(ctx.parsed/t*100).toFixed(1)}% (${ctx.parsed.toLocaleString()}명)`;
+      }}}
+    }
+  }
+});
+
+/* ③ 검색 top3 가로 막대 */
+new Chart(document.getElementById('searchChart'), {
+  type:'bar',
+  data:{
+    labels:['리니지클래식','디아블로2:레저렉션','아이온2'],
+    datasets:[{ label:'검색수', data:[5392013,1577355,152874], backgroundColor:[BLUE,RED,ORANGE], borderRadius:5 }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, indexAxis:'y',
+    plugins:{ legend:{ display:false } },
+    scales:{
+      x:{ grid:{ color:'#EEF2F7' }, ticks:{ callback:v=>(v/10000).toFixed(0)+'만' } },
+      y:{ grid:{ display:false } }
+    }
+  }
+});
+
+/* ④ 구매전환 top3 */
+new Chart(document.getElementById('convChart'), {
+  type:'bar',
+  data:{
+    labels:['리니지클래식','아이온2','메이플스토리'],
+    datasets:[
+      { label:'결제수', data:[62074,25625,7062], backgroundColor:BLUE, borderRadius:4 },
+      { label:'구매수', data:[47393,24199,9076], backgroundColor:RED,  borderRadius:4 }
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ position:'top', labels:{ padding:14, boxWidth:12 } } },
+    scales:{
+      x:{ grid:{ display:false } },
+      y:{ grid:{ color:'#EEF2F7' }, ticks:{ callback:v=>v.toLocaleString() } }
+    }
+  }
+});
+
+/* ⑤ 유입 채널 */
+new Chart(document.getElementById('channelChart'), {
+  type:'bar',
+  data:{
+    labels:['direct','naver','google','m.naver','bing'],
+    datasets:[
+      { label:'세션수', data:[2155388,156591,213017,174539,34415], backgroundColor:BLUE,  borderRadius:4 },
+      { label:'구매수', data:[92910,20447,21163,4945,5225],         backgroundColor:RED,   borderRadius:4 }
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ position:'top', labels:{ padding:14, boxWidth:12 } } },
+    scales:{
+      x:{ grid:{ display:false } },
+      y:{ grid:{ color:'#EEF2F7' }, ticks:{ callback:v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'K':v } }
+    }
+  }
+});
+
+/* ⑥ 게임 등록 top3 */
+new Chart(document.getElementById('gameRegChart'), {
+  type:'bar',
+  data:{
+    labels:['리니지클래식','디아블로2:레저렉션','아이온2'],
+    datasets:[{ label:'등록수', data:[92430,69231,46185], backgroundColor:[BLUE,RED,ORANGE], borderRadius:6 }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false } },
+    scales:{
+      x:{ grid:{ display:false } },
+      y:{ grid:{ color:'#EEF2F7' }, ticks:{ callback:v=>v.toLocaleString() } }
+    }
+  }
+});
+
+/* ⑦ 종류별 등록금액 */
+new Chart(document.getElementById('regTypeChart'), {
+  type:'doughnut',
+  data:{
+    labels:['게임머니+큐나','아이템','계정','기타'],
+    datasets:[{
+      data:[268.6,440.6,91.2,11.7],
+      backgroundColor:[BLUE,RED,NAVY,ORANGE],
+      borderWidth:3, borderColor:'#FFFFFF'
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, cutout:'60%',
+    plugins:{
+      legend:{ position:'right', labels:{ padding:10, boxWidth:12 } },
+      tooltip:{ callbacks:{ label:ctx=>` ${ctx.label}: ${ctx.parsed}억원` } }
+    }
+  }
+});
+
+/* ⑧ GSC CTR */
+new Chart(document.getElementById('gscChart'), {
+  type:'bar',
+  data:{
+    labels: WEEKS,
+    datasets:[
+      { type:'bar',  label:'클릭수',
+        data:[169985,157006,150052,161511,156274,150929,156729,149414,166562,215990,196030,213585],
+        backgroundColor:'rgba(0,86,179,.65)', borderRadius:4, yAxisID:'y' },
+      { type:'line', label:'CTR (%)',
+        data:[39.48,34.90,33.26,34.86,32.88,33.06,34.54,34.09,34.27,38.05,37.75,39.01],
+        borderColor:RED, backgroundColor:'rgba(230,57,70,.1)',
+        borderWidth:2.5, tension:.4, pointRadius:4, pointHoverRadius:7, yAxisID:'y2', fill:false }
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    interaction:{ mode:'index', intersect:false },
+    plugins:{ legend:{ position:'top', labels:{ padding:16, boxWidth:12 } } },
+    scales:{
+      y:  { grid:{ color:'#EEF2F7' }, title:{ display:true, text:'클릭수', font:{size:11} }, ticks:{ callback:v=>(v/1000).toFixed(0)+'K' } },
+      y2: { position:'right', grid:{ drawOnChartArea:false }, title:{ display:true, text:'CTR %', font:{size:11} }, ticks:{ callback:v=>v.toFixed(2)+'%' } },
+      x:  { grid:{ display:false } }
+    }
+  }
+});
+
+/* HTML 저장 */
+function downloadHTML(){
+  const blob = new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '아이템매니아_9주차_인포그래픽보고서.html';
+  a.click();
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+</script>
+</body>
+</html>
